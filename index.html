@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Surprise</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    color: white;
+  }
+
+  /* ---------------- NIGHT SKY ---------------- */
+  #nightPhase {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at top, #0a0a28, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: nightToDay 7s forwards;
+  }
+
+  @keyframes nightToDay {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .moon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 40%, #ddd 70%, #aaa 100%);
+    box-shadow: 0 0 40px #fff;
+    animation: glowMoon 3s infinite alternate;
+  }
+
+  @keyframes glowMoon {
+    from { filter: brightness(0.8); }
+    to { filter: brightness(1.2); }
+  }
+
+  .star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  /* ---------------- DAY PHASE ---------------- */
+  #dayPhase {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(#69c9ff, #ffffff);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: dayToFinal 9s forwards;
+  }
+
+  @keyframes dayToFinal {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .sun {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #fff76a, #ffcc00, #e6a000);
+    border-radius: 50%;
+    box-shadow: 0 0 50px yellow;
+    animation: sunGlow 3s infinite alternate;
+  }
+  @keyframes sunGlow {
+    from { filter: brightness(0.8); }
+    to { filter: brightness(1.3); }
+  }
+
+  /* ---------------- FINAL PHASE ---------------- */
+  #finalPhase {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: black;
+    display: none;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .name {
+    font-size: 48px;
+    margin-top: 180px;
+    font-family: 'Great Vibes', cursive;
+    color: gold;
+    text-shadow: 0 0 20px gold;
+    opacity: 0;
+    transition: opacity 2s;
+  }
+
+  /* Butterfly burst */
+  .butterfly {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background-image: url('https://i.imgur.com/7nQwQ4F.png');
+    background-size: cover;
+    animation: flyAway 5s forwards;
+  }
+
+  @keyframes flyAway {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(200px,-300px) scale(0.4); opacity: 0; }
+  }
+
+  /* Rose petals */
+  .petal {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-image: url('https://i.imgur.com/WzoJ4S9.png');
+    background-size: cover;
+    animation: fall 6s infinite linear;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-100px) rotate(0deg); }
+    to { transform: translateY(120vh) rotate(360deg); }
+  }
+
+  /* Surprise button */
+  #surpriseBtn {
+    position: absolute;
+    bottom: 130px;
+    background: gold;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 22px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Playfair Display', serif;
+  }
+
+  #versePage {
+    display: none;
+    font-family: 'Playfair Display', serif;
+    padding: 30px;
+    font-size: 26px;
+    text-shadow: 0 0 10px white;
+  }
+</style>
+</head>
+<body>
+
+<!-- NIGHT -->
+<div id="nightPhase">
+  <div class="moon"></div>
+</div>
+
+<!-- DAY -->
+<div id="dayPhase">
+  <div class="sun"></div>
+</div>
+
+<!-- FINAL -->
+<div id="finalPhase">
+  <div id="butterflyContainer"></div>
+  <div id="petalsContainer"></div>
+  <div class="name" id="herName">Farha</div>
+  <button id="surpriseBtn">Tap for Surprise</button>
+  <div id="versePage"></div>
+</div>
+
+<script>
+// ---------------- STARS ----------------
+for(let i=0; i<120; i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDelay=Math.random()*2+'s';
+  document.getElementById('nightPhase').appendChild(s);
+}
+
+// Transition night → day → final
+setTimeout(()=>{
+  document.getElementById('dayPhase').style.display='flex';
+},7000);
+
+setTimeout(()=>{
+  document.getElementById('finalPhase').style.display='block';
+},16000);
+
+// ---------------- BUTTERFLY BURST ----------------
+function releaseButterflies(){
+  const box=document.getElementById('butterflyContainer');
+  for(let i=0;i<12;i++){
+    let b=document.createElement('div');
+    b.className='butterfly';
+    b.style.left=45+Math.random()*10+'vw';
+    b.style.top=45+Math.random()*10+'vh';
+    b.style.animationDelay=(i*0.2)+'s';
+    box.appendChild(b);
+  }
+  setTimeout(()=>{
+    document.getElementById('herName').style.opacity=1;
+  },2000);
+}
+
+// ---------------- ROSE PETALS ----------------
+for(let i=0;i<15;i++){
+  let p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDelay=Math.random()*5+'s';
+  document.getElementById('petalsContainer').appendChild(p);
+}
+
+// ---------------- SURPRISE BUTTON → VERSE ----------------
+const btn=document.getElementById('surpriseBtn');
+btn.onclick=function(){
+  btn.style.display='none';
+  document.getElementById('versePage').style.display='block';
+  document.getElementById('versePage').innerHTML =
+    "<h2>Verse for You</h2><br>
+      <i>\"Charm is deceptive, and beauty is fleeting; but a woman who fears the Lord is to be praised.\"<br>— Proverbs 31:30</i>";
+};
+
+setTimeout(()=>{
+  releaseButterflies();
+},17000);
+</script>
+
+</body>
+</html>
